@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f2" />
+    <meta name="description" content="A mobile-first study companion for learners following Kenya's CBC curriculum." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <title>Shule — Learn your way</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Shule home">
+          <span class="brand-mark">s.</span><span>shule<span class="brand-dot">.</span></span>
+        </a>
+        <p class="nav-label">LEARNING</p>
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span> My learning</button>
+        <button class="nav-item" data-view="syllabus"><span class="nav-icon">▤</span> Syllabus</button>
+        <button class="nav-item" data-view="practice"><span class="nav-icon">✓</span> Practice</button>
+        <button class="nav-item" data-view="tutor"><span class="nav-icon">✳</span> Ask Shule AI</button>
+        <div class="sidebar-bottom">
+          <div class="help-card"><span class="help-spark">✦</span><strong>Small steps add up.</strong><p>A little learning every day goes a long way.</p></div>
+          <button class="profile-button"><span class="avatar">A</span><span><b>My study space</b><small>Kenya CBC</small></span><span class="dots">···</span></button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-brand" aria-label="Shule home"><span class="brand-mark">s.</span> shule<span class="brand-dot">.</span></button>
+          <div class="welcome"><time id="today-date"></time> <span class="top-divider">/</span> <b>Karibu back!</b></div>
+          <div class="top-actions"><span class="streak"><span>✦</span> 3 day streak</span><button class="avatar top-avatar" aria-label="Profile">A</button></div>
+        </header>
+
+        <section class="view active-view" id="home-view">
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow"><span class="live-dot"></span> YOUR LEARNING JOURNEY</span>
+              <h1>Learn at your pace.<br /><em>Go further.</em></h1>
+              <p>Pick up where you left off, or ask your AI tutor to explain it in a whole new way.</p>
+              <label class="grade-label" for="grade-select">I'M STUDYING</label>
+              <div class="grade-select-wrap"><select id="grade-select" aria-label="Choose your grade"></select><span class="select-chevron">⌄</span></div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="sun"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+              <div class="book book-back"></div><div class="book book-front"><span>LEARN<br />YOUR WAY</span><i>✳</i></div>
+              <div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div>
+              <div class="art-note">Curious minds<br />grow here <span>↗</span></div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div><span class="eyebrow">YOUR CLASSROOM</span><h2>What would you like to learn?</h2></div>
+            <button class="text-button" data-open="syllabus-view">View full syllabus <span>↗</span></button>
+          </div>
+          <div class="subject-grid" id="subject-grid"></div>
+
+          <div class="lower-grid">
+            <section class="continue-card">
+              <div class="card-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h3>Continue learning</h3></div><span class="round-icon">↗</span></div>
+              <div class="lesson-row">
+                <div class="lesson-art math-art"><span>¼</span><i>+</i></div>
+                <div class="lesson-info"><span class="lesson-subject">MATHEMATICS <span class="grade-chip" id="lesson-grade"></span></span><strong>Fractions in everyday life</strong><span class="lesson-meta">8 min <span>·</span> 1 lesson left</span></div>
+                <button class="play-button" data-start-lesson aria-label="Continue lesson">▶</button>
+              </div>
+              <div class="progress-track"><span style="width: 68%"></span></div>
+              <div class="progress-caption"><span>Course progress</span><b>68%</b></div>
+            </section>
+            <section class="tutor-card">
+              <div class="tutor-card-top"><span class="tutor-icon">✳</span><span class="eyebrow">YOUR AI STUDY BUDDY</span></div>
+              <h3>Stuck on something?</h3>
+              <p>Get a tricky topic explained like a scene from your favourite show.</p>
+              <button class="dark-button" data-open="tutor-view">Ask Shule AI <span>→</span></button>
+              <span class="tutor-decoration">✳</span>
+            </section>
+          </div>
+          <footer>Made for curious minds in Kenya <span>♥</span></footer>
+        </section>
+
+        <section class="view" id="syllabus-view">
+          <div class="page-heading"><span class="eyebrow">KENYA CBC LEARNING PATH</span><h1>Your syllabus, <em>made clearer.</em></h1><p>Explore learning areas and topics for your selected grade.</p></div>
+          <div class="syllabus-toolbar"><div class="grade-select-wrap"><select id="syllabus-grade" aria-label="Choose syllabus grade"></select><span class="select-chevron">⌄</span></div><span class="syllabus-note">Learning areas are organised around the Kenyan CBC.</span></div>
+          <div class="syllabus-list" id="syllabus-list"></div>
+          <div class="coverage-note"><span>✦</span><div><b>Growing with the curriculum</b><p>This study guide is a learning companion, not an official KICD publication. Topic lists are a starting point and should be checked against your school's current scheme of work.</p></div></div>
+        </section>
+
+        <section class="view" id="practice-view">
+          <div class="page-heading"><span class="eyebrow">PRACTISE A LITTLE, LEARN A LOT</span><h1>Ready for a <em>quick check?</em></h1><p>Try a few questions matched to your selected grade. No pressure—every answer is a chance to learn.</p></div>
+          <section class="practice-card">
+            <div class="practice-top"><span class="eyebrow" id="practice-level">GRADE 6 · MATHEMATICS</span><span class="score-pill">Best score <b id="best-score">0 / 3</b></span></div>
+            <div class="quiz-progress"><span id="quiz-step">QUESTION 1 OF 3</span><div class="progress-track"><span id="quiz-progress-fill" style="width:33%"></span></div></div>
+            <h2 id="quiz-question"></h2>
+            <div class="answer-options" id="answer-options"></div>
+            <div class="answer-feedback" id="answer-feedback" aria-live="polite"></div>
+            <div class="quiz-actions"><span id="quiz-score">Score: 0</span><button class="dark-button" id="quiz-next" disabled>Check answer <span>→</span></button></div>
+          </section>
+          <div class="practice-tip"><span>✦</span><p><b>Learning tip</b><br />If you miss one, read the explanation and try again. Understanding why is more useful than memorising the answer.</p></div>
+        </section>
+
+        <section class="view" id="tutor-view">
+          <div class="page-heading"><span class="eyebrow">A DIFFERENT WAY TO UNDERSTAND</span><h1>Ask Shule <em>anything.</em></h1><p>Tell your tutor what you're learning and how you'd like it explained.</p></div>
+          <div class="tutor-layout">
+            <section class="chat-panel">
+              <div class="chat-header"><span class="tutor-icon">✳</span><div><b>Shule AI tutor</b><small><span class="live-dot"></span> Ready to help</small></div><span class="grade-chip" id="tutor-grade"></span></div>
+              <div class="chat-messages" id="chat-messages" aria-live="polite">
+                <div class="message tutor-message"><span class="message-avatar">✳</span><div><b>Habari! 👋</b><p>What are you learning today? I can break it into simple steps, or explain it using a scene from a show or movie you like.</p></div></div>
+              </div>
+              <div class="chat-compose">
+                <div class="quick-prompts"><button data-prompt="Explain fractions">Explain fractions</button><button data-prompt="Explain it like a movie scene">Like a movie scene</button></div>
+                <form id="tutor-form"><input id="tutor-input" type="text" placeholder="Ask a question or name a topic..." autocomplete="off" aria-label="Ask your tutor" /><button type="submit" aria-label="Send question">↑</button></form>
+                <small class="tutor-disclaimer">Sample tutor replies in this demo. Verify important work with your teacher.</small>
+              </div>
+            </section>
+            <aside class="tutor-side">
+              <div class="style-card"><span class="eyebrow">PICK YOUR EXPLANATION STYLE</span><h3>Make it click.</h3><div class="style-options">
+                <button class="style-option selected" data-style="simple"><span>☼</span><b>Simple steps</b><small>Clear and straight to the point</small><i>✓</i></button>
+                <button class="style-option" data-style="movie"><span>▶</span><b>Movie scene</b><small>Explain it like a film moment</small><i>✓</i></button>
+                <button class="style-option" data-style="show"><span>▣</span><b>TV show</b><small>Turn it into an episode</small><i>✓</i></button>
+              </div></div>
+              <div class="privacy-note"><span>🔒</span><p><b>Just for learning</b><br />Don't share private or personal information in chat.</p></div>
+            </aside>
+          </div>
+        </section>
+      </main>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><small>Learn</small></button>
+        <button class="nav-item" data-view="syllabus"><span class="nav-icon">▤</span><small>Syllabus</small></button>
+        <button class="nav-item" data-view="practice"><span class="nav-icon">✓</span><small>Practice</small></button>
+        <button class="nav-item" data-view="tutor"><span class="nav-icon">✳</span><small>Ask AI</small></button>
+      </nav>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
